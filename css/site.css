@@ -832,7 +832,7 @@ p {
   overflow: visible;
 }
 
-.fb-cta {
+.feed-cta {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -845,12 +845,12 @@ p {
   text-decoration: none;
 }
 
-.fb-cta:hover {
+.feed-cta:hover {
   border-color: var(--bbc);
   color: var(--ink);
 }
 
-.fb-cta-icon {
+.feed-cta-icon {
   width: 2.15rem;
   height: 2.15rem;
   border-radius: 0.45rem;
@@ -861,33 +861,33 @@ p {
   flex: 0 0 auto;
 }
 
-.fb-cta-icon svg {
+.feed-cta-icon svg {
   width: 1.2rem;
   height: 1.2rem;
   display: block;
 }
 
-.fb-cta-copy {
+.feed-cta-copy {
   display: grid;
   gap: 0.15rem;
 }
 
-.fb-cta-copy strong {
+.feed-cta-copy strong {
   font-size: 1rem;
 }
 
-.fb-cta-copy span {
+.feed-cta-copy span {
   color: var(--muted);
   font-size: 0.9rem;
 }
 
-.fb-cta .btn {
+.feed-cta .btn {
   width: 100%;
   min-height: 2.5rem;
   padding: 0.45rem 0.9rem;
 }
 
-.fb-cta:hover .btn {
+.feed-cta:hover .btn {
   background: var(--bbc-dark);
   border-color: var(--bbc-dark);
   color: #fff;
@@ -906,7 +906,21 @@ p {
   pointer-events: none;
 }
 
-.fb-feed.is-plugin-ready .fb-cta {
+.fb-feed.is-plugin-ready .feed-cta {
+  display: none;
+}
+
+.yt-feed.is-api .yt-fallback,
+.yt-feed.is-channel-card .yt-fallback,
+.yt-cta {
+  display: none;
+}
+
+.yt-feed.is-channel-card .yt-cta {
+  display: flex;
+}
+
+.feed-block:has(.is-channel-card) .feed-more {
   display: none;
 }
 

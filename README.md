@@ -36,7 +36,7 @@ Already filled for Burns Baptist Church:
 | `data-youtube-uploads-playlist` | `UUYEED3mai1PJ6yWgzKr-k9g` |
 | `data-facebook-page-url` | `https://www.facebook.com/p/Burns-Baptist-Church-61585569585817/` |
 
-On the live GitHub Pages site, the YouTube section loads the three latest uploads. Anywhere else, including a local preview, the key’s website restriction blocks the API and the section keeps the small uploads playlist. If the Facebook timeline plugin does not load, the section shows an **Open Facebook** card that links to the church page.
+Each feed tries the full version, then the free embed, then a link card. A browser warning is logged when it steps down to the embed, and an error is logged when it steps down to the card. On the live GitHub Pages site, YouTube uses the three latest uploads. Anywhere else, the key’s website restriction blocks the API and the section keeps the small uploads playlist. If that player does not start, an **Open YouTube** card links to the church channel. Facebook shows the Page Plugin when the App ID works, then tries the same plugin without an App ID, then an **Open Facebook** card.
 
 ## Pages
 
