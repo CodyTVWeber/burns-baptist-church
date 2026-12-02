@@ -60,6 +60,7 @@
       id: id,
       channel: "widget"
     });
+    window.bbcPlayer.armPlaylist(frame);
   }
 
   function postPlayer(frame, message) {
@@ -251,6 +252,7 @@
   }
 
   function renderYoutubeGrid(mount, videos) {
+    window.bbcPlayer.close();
     var grid = document.createElement("div");
     grid.className = "yt-grid";
     videos.forEach(function (video) {
@@ -271,9 +273,9 @@
     card.appendChild(videoMedia(video));
     card.appendChild(videoTitle(video));
     card.addEventListener("click", function (event) {
-      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button) return;
+      if (keepsLink(event)) return;
       event.preventDefault();
-      updatePlayingCard(card, video);
+      window.bbcPlayer.play(video, card);
     });
     return card;
   }
@@ -319,44 +321,12 @@
     title.textContent = video.title;
     var sr = document.createElement("span");
     sr.className = "sr-only";
-    sr.textContent = " (opens in a new tab)";
+    sr.textContent = " (plays on this page)";
     title.appendChild(sr);
     return title;
   }
 
-  function updatePlayingCard(card, video) {
-    var feed = document.getElementById("youtube-feed");
-    if (feed) {
-      feed.querySelectorAll(".yt-card.is-playing").forEach(function (openCard) {
-        if (openCard !== card) restoreCard(openCard);
-      });
-    }
-
-    if (card.classList.contains("is-playing")) return;
-
-    var media = card.querySelector(".yt-media");
-    if (!media) return;
-    card.dataset.thumbHtml = media.innerHTML;
-    card.classList.add("is-playing");
-    media.replaceChildren();
-
-    var frame = document.createElement("iframe");
-    frame.src =
-      "https://www.youtube-nocookie.com/embed/" +
-      encodeURIComponent(video.id) +
-      "?autoplay=1&rel=0";
-    frame.title = video.title;
-    frame.allow =
-      "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
-    frame.allowFullscreen = true;
-    media.appendChild(frame);
-  }
-
-  function restoreCard(card) {
-    var media = card.querySelector(".yt-media");
-    if (!media || !card.dataset.thumbHtml) return;
-    media.innerHTML = card.dataset.thumbHtml;
-    card.classList.remove("is-playing");
-    delete card.dataset.thumbHtml;
+  function keepsLink(event) {
+    return event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button;
   }
 })();

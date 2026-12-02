@@ -757,8 +757,7 @@ p {
   background: #111;
 }
 
-.yt-media img,
-.yt-media iframe {
+.yt-media img {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -819,6 +818,64 @@ p {
   border: 0;
   border-radius: 0.4rem;
   background: #111;
+}
+
+body.is-watching {
+  overflow: hidden;
+}
+
+.yt-theater,
+.yt-fallback.is-expanded {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  display: grid;
+  place-items: center;
+  margin: 0;
+  background: #0c0c0c;
+  padding:
+    max(0.5rem, env(safe-area-inset-top))
+    max(0.5rem, env(safe-area-inset-right))
+    max(0.5rem, env(safe-area-inset-bottom))
+    max(0.5rem, env(safe-area-inset-left));
+}
+
+.yt-theater iframe,
+.yt-fallback.is-expanded iframe {
+  width: min(100%, calc((100dvh - 1rem) * 16 / 9));
+  aspect-ratio: 16 / 9;
+  height: auto;
+  max-height: 100%;
+  border: 0;
+  border-radius: 0;
+  background: #000;
+}
+
+.yt-close {
+  position: absolute;
+  top: max(0.65rem, env(safe-area-inset-top));
+  right: max(0.65rem, env(safe-area-inset-right));
+  z-index: 1;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  padding: 0.4rem 0.9rem;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.72);
+  color: #fff;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.yt-close:hover,
+.yt-close:focus-visible {
+  background: var(--bbc);
+}
+
+.yt-close:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
 }
 
 .fb-feed {
