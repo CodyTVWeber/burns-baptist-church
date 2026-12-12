@@ -1,0 +1,63 @@
+version: 1
+timezone: America/Chicago
+owner_ref: owner-primary
+visibility: public
+production_read: false
+rules:
+  - AGENTS.md
+  - docs/rules
+protected_paths:
+  - "docs/plans/**" # frozen dated plans
+checks:
+  clean_code_scan:
+    run: "git ls-files -z '*.js' '*.mjs' '*.sh' | xargs -0 -r bash scripts/clean-code/code-quality-check.sh --all-lines"
+    cwd: .
+    timeout_seconds: 600
+  doc_lint:
+    run: bash scripts/clean-code/lint-docs.sh origin/main
+    cwd: .
+    timeout_seconds: 120
+  size_gate:
+    run: bash scripts/clean-code/pre-push-gate.sh origin/main
+    cwd: .
+    timeout_seconds: 120
+  js_syntax:
+    run: node --check js/site.js
+    cwd: .
+    timeout_seconds: 30
+jobs:
+  deps:
+    enabled: false # no package manifest
+    auto_merge: false
+    levels:
+      patch: true
+      minor: true
+      major: true
+  clean_code:
+    enabled: true
+    schedule: "0 12 1 * *"
+    mode: report
+    auto_merge: false # findings draft, never merged
+    areas:
+      - .claude
+      - css
+      - js
+      - img
+      - docs
+      - scripts
+    scan_check: clean_code_scan
+    findings_file: docs/clean-code-findings.md
+    rules_home: docs/rules
+    gate_checks: [doc_lint, size_gate, js_syntax]
+  speed:
+    enabled: false
+    auto_merge: false
+  health_sweep:
+    enabled: false
+    auto_merge: false
+  retro:
+    enabled: false
+    auto_merge: false
+  fix_from_logs:
+    enabled: false
+    auto_merge: false
