@@ -693,6 +693,9 @@ p {
 .feeds-section {
   padding-top: 1.6rem;
   padding-bottom: 1.6rem;
+  background: var(--soft);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
 }
 
 .feeds-layout {
